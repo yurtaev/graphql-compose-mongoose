@@ -214,10 +214,9 @@ describe('createMany() ->', () => {
       schemaComposer.clear();
       const ClonedUserSchema = UserModel.schema.clone();
 
-      ClonedUserSchema.pre<IUser>('save', function (next) {
+      ClonedUserSchema.pre<IUser>('save', async function () {
         this.name = 'ChangedAgain';
         this.age = 18;
-        return next();
       });
 
       const ClonedUserModel = mongoose.model('UserClone', ClonedUserSchema);

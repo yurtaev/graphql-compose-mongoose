@@ -17,7 +17,7 @@ import GraphQLBSONDecimal from './types/BSONDecimal';
 type MongooseFieldT = {
   path?: string;
   instance: string;
-  caster?: any;
+  embeddedSchemaType?: any;
   options?: {
     description?: string;
     alias?: string;
@@ -285,7 +285,7 @@ export function deriveComplexType(field: MongooseFieldT): ComplexTypes {
     return ComplexTypes.DOCUMENT_ARRAY;
   } else if (field instanceof SubdocumentTypeClass || fieldType === 'Embedded') {
     return ComplexTypes.EMBEDDED;
-  } else if (field instanceof mongoose.Schema.Types.Array || field?.caster?.instance) {
+  } else if (field instanceof mongoose.Schema.Types.Array || field?.embeddedSchemaType?.instance) {
     return ComplexTypes.ARRAY;
   } else if (field instanceof mongoose.Schema.Types.Mixed) {
     return ComplexTypes.MIXED;
@@ -330,14 +330,14 @@ export function arrayToGraphQL(
   prefix: string = '',
   schemaComposer: SchemaComposer<any>
 ): ComposeOutputTypeDefinition<any> {
-  if (!field || !field.caster) {
+  if (!field || !field.embeddedSchemaType) {
     throw new Error(
       'You provide incorrect mongoose field to `arrayToGraphQL()`. ' +
-        'Correct field should contain `caster` property.'
+        'Correct field should contain `embeddedSchemaType` property.'
     );
   }
 
-  const unwrappedField = { ...field.caster };
+  const unwrappedField = { ...field.embeddedSchemaType };
 
   const outputType: any = convertFieldToGraphQL(unwrappedField, prefix, schemaComposer);
   return [outputType];

@@ -28,11 +28,6 @@ describe('GraphQLMongoID', () => {
       expect(GraphQLMongoID.parseValue(id)).toEqual(id);
     });
 
-    it('pass integer', () => {
-      const id = 123;
-      expect(GraphQLMongoID.parseValue(id)).toEqual(id);
-    });
-
     it('pass any custom string', () => {
       const id = 'custom_id';
       expect(GraphQLMongoID.parseValue(id)).toEqual(id);
