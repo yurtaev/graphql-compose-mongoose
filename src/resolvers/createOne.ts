@@ -21,7 +21,7 @@ type TArgs = {
   record: Record<string, any>;
 };
 
-export function createOne<TSource = any, TContext = any, TDoc extends Document = any>(
+export function createOne<TSource = any, TContext = any, TDoc extends Document<unknown> = any>(
   model: Model<TDoc>,
   tc: ObjectTypeComposer<TDoc, TContext> | InterfaceTypeComposer<TDoc, TContext>,
   opts?: CreateOneResolverOpts

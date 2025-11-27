@@ -136,7 +136,7 @@ export function getFieldsFromModel(model: Model<any> | MongoosePseudoModelT): Mo
   return fields;
 }
 
-export function convertModelToGraphQL<TDoc extends Document, TContext>(
+export function convertModelToGraphQL<TDoc extends Document<unknown>, TContext>(
   model: Model<TDoc> | MongoosePseudoModelT,
   typeName: string,
   schemaComposer: SchemaComposer<TContext>

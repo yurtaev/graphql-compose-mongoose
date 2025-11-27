@@ -37,7 +37,7 @@ type TArgs = {
   sort?: string | string[] | Record<string, any>;
 };
 
-export function updateOne<TSource = any, TContext = any, TDoc extends Document = any>(
+export function updateOne<TSource = any, TContext = any, TDoc extends Document<unknown> = any>(
   model: Model<TDoc>,
   tc: ObjectTypeComposer<TDoc, TContext> | InterfaceTypeComposer<TDoc, TContext>,
   opts?: UpdateOneResolverOpts
@@ -51,7 +51,7 @@ export function updateOne<TSource = any, TContext = any, TDoc extends Document =
     );
   }
 
-  const findOneResolver = findOne(model, tc, opts);
+  const findOneResolver = findOne<TSource, TContext, TDoc>(model, tc, opts);
 
   const outputTypeName = `UpdateOne${tc.getTypeName()}${opts?.suffix || ''}Payload`;
   const outputType = tc.schemaComposer.getOrCreateOTC(outputTypeName, (t) => {
@@ -83,12 +83,12 @@ export function updateOne<TSource = any, TContext = any, TDoc extends Document =
         allFieldsNullable: true,
         ...opts?.record,
       }),
-      ...filterHelperArgs(tc, model, {
+      ...filterHelperArgs<TDoc>(tc, model, {
         prefix: 'FilterUpdateOne',
         suffix: `${opts?.suffix || ''}Input`,
         ...opts?.filter,
       }),
-      ...sortHelperArgs(tc, model, {
+      ...sortHelperArgs<TDoc>(tc, model, {
         sortTypeName: `SortUpdateOne${tc.getTypeName()}${opts?.suffix || ''}Input`,
         ...opts?.sort,
       }),
@@ -109,7 +109,7 @@ export function updateOne<TSource = any, TContext = any, TDoc extends Document =
       // We should get all data for document, cause Mongoose model may have hooks/middlewares
       // which required some fields which not in graphql projection
       // So empty projection returns all fields.
-      let doc: TDoc = await findOneResolver.resolve({ ...resolveParams, projection: {} });
+      let doc: TDoc = await findOneResolver.resolve({ ...(resolveParams as any), projection: {} });
 
       if (resolveParams.beforeRecordMutate) {
         doc = await resolveParams.beforeRecordMutate(doc, resolveParams);

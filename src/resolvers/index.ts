@@ -38,7 +38,7 @@ export type AllResolversOpts = {
   pagination?: false | PaginationResolverOpts;
 };
 
-export type ExtendedResolveParams<TDoc extends Document = any, TContext = any> = Partial<
+export type ExtendedResolveParams<TDoc extends Document<unknown> = any, TContext = any> = Partial<
   ResolverResolveParams<TDoc, TContext, any>
 > & {
   query: Query<any, any>;

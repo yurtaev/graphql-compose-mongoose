@@ -29,7 +29,7 @@ interface IAuthor {
   isAlive: boolean;
 }
 
-interface IBook extends Document {
+interface IBook extends Document<number> {
   _id: number;
   title: string;
   author: IAuthor;
@@ -158,7 +158,7 @@ describe('nested projections with aliases - issue #271', () => {
         query {
           booksMany {
             bookSize
-            author { 
+            author {
               isAbove100
             }
           }

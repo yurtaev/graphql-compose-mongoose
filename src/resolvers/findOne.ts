@@ -44,7 +44,7 @@ type TArgs = {
   skip?: number;
 };
 
-export function findOne<TSource = any, TContext = any, TDoc extends Document = any>(
+export function findOne<TSource = any, TContext = any, TDoc extends Document<unknown> = any>(
   model: Model<TDoc>,
   tc: ObjectTypeComposer<TDoc, TContext> | InterfaceTypeComposer<TDoc, TContext>,
   opts?: FindOneResolverOpts
@@ -65,13 +65,13 @@ export function findOne<TSource = any, TContext = any, TDoc extends Document = a
     name: 'findOne',
     kind: 'query',
     args: {
-      ...filterHelperArgs(tc, model, {
+      ...filterHelperArgs<TDoc>(tc, model, {
         prefix: 'FilterFindOne',
         suffix: `${opts?.suffix || ''}Input`,
         ...opts?.filter,
       }),
       ...skipHelperArgs(),
-      ...sortHelperArgs(tc, model, {
+      ...sortHelperArgs<TDoc>(tc, model, {
         sortTypeName: `SortFindOne${tc.getTypeName()}${opts?.suffix || ''}Input`,
         ...opts?.sort,
       }),

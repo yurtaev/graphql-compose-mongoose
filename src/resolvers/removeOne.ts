@@ -28,7 +28,7 @@ type TArgs = {
   sort?: string | string[] | Record<string, any>;
 };
 
-export function removeOne<TSource = any, TContext = any, TDoc extends Document = any>(
+export function removeOne<TSource = any, TContext = any, TDoc extends Document<unknown> = any>(
   model: Model<TDoc>,
   tc: ObjectTypeComposer<TDoc, TContext> | InterfaceTypeComposer<TDoc, TContext>,
   opts?: RemoveOneResolverOpts
@@ -43,7 +43,7 @@ export function removeOne<TSource = any, TContext = any, TDoc extends Document =
     );
   }
 
-  const findOneResolver = findOne(model, tc, opts);
+  const findOneResolver = findOne<TSource, TContext, TDoc>(model, tc, opts);
 
   const outputTypeName = `RemoveOne${tc.getTypeName()}${opts?.suffix || ''}Payload`;
   const outputType = tc.schemaComposer.getOrCreateOTC(outputTypeName, (t) => {
@@ -65,12 +65,12 @@ export function removeOne<TSource = any, TContext = any, TDoc extends Document =
       '2) Return removed document.',
     type: outputType,
     args: {
-      ...filterHelperArgs(tc, model, {
+      ...filterHelperArgs<TDoc>(tc, model, {
         prefix: 'FilterRemoveOne',
         suffix: `${opts?.suffix || ''}Input`,
         ...opts?.filter,
       }),
-      ...sortHelperArgs(tc, model, {
+      ...sortHelperArgs<TDoc>(tc, model, {
         sortTypeName: `SortRemoveOne${tc.getTypeName()}${opts?.suffix || ''}Input`,
         ...opts?.sort,
       }),
@@ -91,7 +91,7 @@ export function removeOne<TSource = any, TContext = any, TDoc extends Document =
       // So empty projection returns all fields.
       resolveParams.projection = {};
 
-      let doc: TDoc = await findOneResolver.resolve(resolveParams);
+      let doc: TDoc = await findOneResolver.resolve(resolveParams as any);
 
       if (resolveParams.beforeRecordMutate) {
         doc = await resolveParams.beforeRecordMutate(doc, resolveParams);

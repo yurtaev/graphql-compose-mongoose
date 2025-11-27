@@ -20,7 +20,7 @@ export type ValidationsWithMessage = {
   errors: Array<ValidationErrorData>;
 };
 
-export async function validateDoc(doc: Document): Promise<ValidationsWithMessage | null> {
+export async function validateDoc(doc: Document<unknown>): Promise<ValidationsWithMessage | null> {
   const validations: MongooseError.ValidationError | null =
     versionNumber >= 7
       ? doc.validateSync()
@@ -46,7 +46,7 @@ export async function validateDoc(doc: Document): Promise<ValidationsWithMessage
  * Make async validation for mongoose document.
  * And if it has validation errors then throw one Error with embedding all validation errors into it.
  */
-export async function validateAndThrow(doc: Document): Promise<void> {
+export async function validateAndThrow(doc: Document<unknown>): Promise<void> {
   const validations: ValidationsWithMessage | null = await validateDoc(doc);
   if (validations) {
     throw new ValidationError(validations);
@@ -59,7 +59,7 @@ export async function validateAndThrow(doc: Document): Promise<void> {
  * all validator errors into one array with addition of `idx` property.
  * `idx` represent record index in array received from user.
  */
-export async function validateManyAndThrow(docs: Document[]): Promise<void> {
+export async function validateManyAndThrow(docs: Document<unknown>[]): Promise<void> {
   const combinedValidators: Array<ValidationErrorData> = [];
   let hasValidationError = false;
 

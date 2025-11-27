@@ -66,7 +66,7 @@ export const getFilterHelperArgOptsMap = (): Record<string, string | string[]> =
   removeFields: ['string', 'string[]'],
 });
 
-export function filterHelperArgs<TDoc extends Document = any>(
+export function filterHelperArgs<TDoc extends Document<unknown> = any>(
   typeComposer: ObjectTypeComposer<TDoc, any> | InterfaceTypeComposer<TDoc, any>,
   model: Model<TDoc>,
   opts?: FilterHelperArgsOpts

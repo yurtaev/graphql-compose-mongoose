@@ -30,7 +30,7 @@ export type TransformRecordIdFn<TContext = any> = (
   info: GraphQLResolveInfo
 ) => any;
 
-export function composeWithMongoose<TDoc extends Document, TContext = any>(
+export function composeWithMongoose<TDoc extends Document<unknown>, TContext = any>(
   model: Model<any>,
   opts: ComposeWithMongooseOpts<TContext> = {}
 ): ObjectTypeComposer<TDoc, TContext> {

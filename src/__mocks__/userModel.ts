@@ -4,7 +4,7 @@ import enumEmployment from './enumEmployment';
 import LanguageSchema from './languageSchema';
 import { Document } from 'mongoose';
 
-const UserSchema = new Schema(
+const UserSchema = new Schema<IUser>(
   {
     subDoc: {
       field1: String,
@@ -146,7 +146,8 @@ UserSchema.virtual('nameVirtual').get(function (this: any) {
   return `VirtualFieldValue${this._id}`;
 });
 
-export interface IUser extends Document {
+export interface IUser extends Document<unknown> {
+  id: any;
   _id: any;
   name?: string;
   age?: number;
@@ -158,6 +159,24 @@ export interface IUser extends Document {
     email: string;
     skype?: string;
   };
+  subDoc?: { field1?: string; field2?: { field21?: string; field22?: string } };
+  user?: mongoose.Types.ObjectId;
+  users?: mongoose.Types.ObjectId[];
+  employment?: string[];
+  languages?: Array<{ lang: string; level: string }>;
+  __secretField?: string;
+  periods?: Array<{ from: number; to: number }>;
+  someDeep?: { periods?: Array<{ from: number; to: number }> };
+  salary?: mongoose.Types.Decimal128;
+  mapField?: Map<string, string>;
+  mapFieldDeep?: { subField?: Map<string, string> };
+  billingAddress?: {
+    street?: string;
+    state?: string;
+    country?: string;
+  };
+  n?: string;
+  valid?: string;
 }
 
 const UserModel = mongoose.model<IUser>('User', UserSchema);

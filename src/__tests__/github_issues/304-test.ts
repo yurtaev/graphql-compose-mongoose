@@ -20,7 +20,7 @@ const OrderSchema = new mongoose.Schema({
 interface IOrder extends Document {
   orderStatus?: string;
   inbound?: {
-    timeStamp?: Date | null;
+    timeStamp?: Date | number | null;
   };
 }
 

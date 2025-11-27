@@ -81,7 +81,7 @@ export type ComposeMongooseOpts<TContext = any> = {
   };
 };
 
-export type GenerateResolverType<TDoc extends Document, TContext = any> = {
+export type GenerateResolverType<TDoc extends Document<unknown>, TContext = any> = {
   // Get all available resolver generators, then leave only 3rd arg – opts
   // because first two args will be attached via bind() method at runtime:
   //   count = count.bind(undefined, model, tc);
@@ -99,13 +99,13 @@ export type GenerateResolverType<TDoc extends Document, TContext = any> = {
 };
 
 export type ObjectTypeComposerWithMongooseResolvers<
-  TDoc extends Document,
+  TDoc extends Document<unknown>,
   TContext = any,
 > = ObjectTypeComposer<TDoc, TContext> & {
   mongooseResolvers: GenerateResolverType<TDoc, TContext>;
 };
 
-export function composeMongoose<TDoc extends Document, TContext = any>(
+export function composeMongoose<TDoc extends Document<unknown>, TContext = any>(
   model: Model<TDoc>,
   opts: ComposeMongooseOpts<TContext> = {}
 ): ObjectTypeComposerWithMongooseResolvers<TDoc, TContext> {

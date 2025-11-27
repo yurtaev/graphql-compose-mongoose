@@ -20,7 +20,7 @@ type TArgs = {
   records: any[];
 };
 
-export function createMany<TSource = any, TContext = any, TDoc extends Document = any>(
+export function createMany<TSource = any, TContext = any, TDoc extends Document<unknown> = any>(
   model: Model<any>,
   tc: ObjectTypeComposer<TDoc, TContext> | InterfaceTypeComposer<TDoc, TContext>,
   opts?: CreateManyResolverOpts

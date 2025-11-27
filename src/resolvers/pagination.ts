@@ -18,15 +18,16 @@ export type PaginationResolverOpts = Omit<
   findManyOpts?: FindManyResolverOpts;
 };
 
-export function pagination<TSource = any, TContext = any, TDoc extends Document = any>(
+export function pagination<TSource = any, TContext = any, TDoc extends Document<unknown> = any>(
   model: Model<TDoc>,
   tc: ObjectTypeComposer<TDoc, TContext> | InterfaceTypeComposer<TDoc, TContext>,
   opts?: PaginationResolverOpts
 ): Resolver<TSource, TContext, PaginationTArgs, TDoc> {
   const { countOpts, findManyOpts, findManyResolver, countResolver, ...restOpts } = opts || {};
   const resolver = preparePaginationResolver<any, any>(tc, {
-    findManyResolver: findManyResolver || findMany(model, tc, findManyOpts),
-    countResolver: countResolver || count(model, tc, countOpts),
+    findManyResolver:
+      findManyResolver || findMany<TSource, TContext, TDoc>(model, tc, findManyOpts),
+    countResolver: countResolver || count<TSource, TContext, TDoc>(model, tc, countOpts),
     ...restOpts,
   });
   return resolver;

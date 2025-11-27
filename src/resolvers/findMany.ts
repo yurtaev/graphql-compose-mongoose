@@ -49,7 +49,7 @@ type TArgs = {
   sort?: string | string[] | Record<string, any>;
 };
 
-export function findMany<TSource = any, TContext = any, TDoc extends Document = any>(
+export function findMany<TSource = any, TContext = any, TDoc extends Document<unknown> = any>(
   model: Model<TDoc>,
   tc: ObjectTypeComposer<TDoc, TContext> | InterfaceTypeComposer<TDoc, TContext>,
   opts?: FindManyResolverOpts
@@ -70,7 +70,7 @@ export function findMany<TSource = any, TContext = any, TDoc extends Document = 
     name: 'findMany',
     kind: 'query',
     args: {
-      ...filterHelperArgs(tc, model, {
+      ...filterHelperArgs<TDoc>(tc, model, {
         prefix: 'FilterFindMany',
         suffix: `${opts?.suffix || ''}Input`,
         ...opts?.filter,
@@ -79,7 +79,7 @@ export function findMany<TSource = any, TContext = any, TDoc extends Document = 
       ...limitHelperArgs({
         ...opts?.limit,
       }),
-      ...sortHelperArgs(tc, model, {
+      ...sortHelperArgs<TDoc>(tc, model, {
         sortTypeName: `SortFindMany${tc.getTypeName()}${opts?.suffix || ''}Input`,
         ...opts?.sort,
       }),

@@ -24,7 +24,7 @@ export type SortHelperArgsOpts = {
   sortTypeName?: string;
 };
 
-export function sortHelperArgs<TDoc extends Document = any>(
+export function sortHelperArgs<TDoc extends Document<unknown> = Document>(
   tc: ObjectTypeComposer<TDoc, any> | InterfaceTypeComposer<TDoc, any>,
   model: Model<TDoc>,
   opts?: SortHelperArgsOpts

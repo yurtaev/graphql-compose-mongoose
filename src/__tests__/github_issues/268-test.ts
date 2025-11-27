@@ -10,7 +10,7 @@ const UserSchema = new mongoose.Schema({
   name: { type: String, required: true },
   age: { type: Number },
 });
-interface IUser extends Document {
+interface IUser extends Document<number> {
   _id: number;
   name: string;
   age?: number;

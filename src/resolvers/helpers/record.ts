@@ -42,7 +42,7 @@ export const getRecordHelperArgsOptsMap = (): Record<string, string> => ({
   requiredFields: 'string[]',
 });
 
-export function recordHelperArgs<TDoc extends Document = any>(
+export function recordHelperArgs<TDoc extends Document<unknown> = any>(
   tc: ObjectTypeComposer<TDoc, any> | InterfaceTypeComposer<TDoc, any>,
   opts?: RecordHelperArgsOpts
 ): ObjectTypeComposerArgumentConfigMapDefinition<{ record: any }> {

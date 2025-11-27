@@ -50,7 +50,7 @@
     "request": "2.88.2",
     "rimraf": "5.0.5",
     "ts-jest": "29.1.1",
-    "typescript": "5.2.2"
+    "typescript": "5.9.3"
   },
   "scripts": {
     "prepare": "tsc -p ./tsconfig.build.json",

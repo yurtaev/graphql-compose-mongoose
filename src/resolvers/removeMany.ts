@@ -26,7 +26,7 @@ type TArgs = {
   filter: any;
 };
 
-export function removeMany<TSource = any, TContext = any, TDoc extends Document = any>(
+export function removeMany<TSource = any, TContext = any, TDoc extends Document<unknown> = any>(
   model: Model<TDoc>,
   tc: ObjectTypeComposer<TDoc, TContext> | InterfaceTypeComposer<TDoc, TContext>,
   opts?: RemoveManyResolverOpts
@@ -62,7 +62,7 @@ export function removeMany<TSource = any, TContext = any, TDoc extends Document 
       'Do not apply mongoose defaults, setters, hooks and validation. ',
     type: outputType,
     args: {
-      ...filterHelperArgs(tc, model, {
+      ...filterHelperArgs<TDoc>(tc, model, {
         prefix: 'FilterRemoveMany',
         suffix: `${opts?.suffix || ''}Input`,
         isRequired: true,

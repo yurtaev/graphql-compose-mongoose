@@ -43,7 +43,7 @@ type TArgs = {
   sort?: string | string[] | Record<string, any>;
 };
 
-export function updateMany<TSource = any, TContext = any, TDoc extends Document = any>(
+export function updateMany<TSource = any, TContext = any, TDoc extends Document<unknown> = any>(
   model: Model<TDoc>,
   tc: ObjectTypeComposer<TDoc, TContext> | InterfaceTypeComposer<TDoc, TContext>,
   opts?: UpdateManyResolverOpts
@@ -86,12 +86,12 @@ export function updateMany<TSource = any, TContext = any, TDoc extends Document 
         allFieldsNullable: true,
         ...opts?.record,
       }),
-      ...filterHelperArgs(tc, model, {
+      ...filterHelperArgs<TDoc>(tc, model, {
         prefix: 'FilterUpdateMany',
         suffix: `${opts?.suffix || ''}Input`,
         ...opts?.filter,
       }),
-      ...sortHelperArgs(tc, model, {
+      ...sortHelperArgs<TDoc>(tc, model, {
         sortTypeName: `SortUpdateMany${tc.getTypeName()}${opts?.suffix || ''}Input`,
         ...opts?.sort,
       }),
@@ -121,9 +121,7 @@ export function updateMany<TSource = any, TContext = any, TDoc extends Document 
       resolveParams.query = resolveParams.query.setOptions({ multi: true });
 
       if (resolveParams.query.updateMany) {
-        resolveParams.query.updateMany({
-          $set: toMongoDottedObject(recordData, aliases),
-        });
+        resolveParams.query.updateMany({}, {}).set(toMongoDottedObject(recordData, aliases));
       } else {
         // OLD mongoose
         // @ts-ignore

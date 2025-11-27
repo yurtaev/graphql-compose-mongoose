@@ -39,7 +39,7 @@ type TArgs = {
   sort?: string | string[] | Record<string, any>;
 };
 
-export function findByIds<TSource = any, TContext = any, TDoc extends Document = any>(
+export function findByIds<TSource = any, TContext = any, TDoc extends Document<unknown> = any>(
   model: Model<TDoc>,
   tc: ObjectTypeComposer<TDoc, TContext> | InterfaceTypeComposer<TDoc, TContext>,
   opts?: FindByIdsResolverOpts
@@ -68,7 +68,7 @@ export function findByIds<TSource = any, TContext = any, TDoc extends Document =
       ...limitHelperArgs({
         ...opts?.limit,
       }),
-      ...sortHelperArgs(tc, model, {
+      ...sortHelperArgs<TDoc>(tc, model, {
         sortTypeName: `SortFindByIds${tc.getTypeName()}Input`,
         ...opts?.sort,
       }),

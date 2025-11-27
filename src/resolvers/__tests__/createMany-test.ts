@@ -3,7 +3,7 @@
 import { Resolver, schemaComposer, ObjectTypeComposer } from 'graphql-compose';
 import { GraphQLList, GraphQLNonNull } from 'graphql-compose/lib/graphql';
 import { mongoose } from '../../__mocks__/mongooseCommon';
-import { UserModel, IUser } from '../../__mocks__/userModel';
+import { UserModel, IUser, UserSchema } from '../../__mocks__/userModel';
 import { convertModelToGraphQL } from '../../fieldsConverter';
 import { createMany } from '../createMany';
 import { ExtendedResolveParams } from '..';
@@ -212,7 +212,7 @@ describe('createMany() ->', () => {
 
     it('should execute hooks on save', async () => {
       schemaComposer.clear();
-      const ClonedUserSchema = UserModel.schema.clone();
+      const ClonedUserSchema = UserModel.schema.clone() as typeof UserSchema;
 
       ClonedUserSchema.pre<IUser>('save', async function () {
         this.name = 'ChangedAgain';

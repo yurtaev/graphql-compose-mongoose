@@ -19,7 +19,7 @@ type TArgs = {
   _id: any;
 };
 
-export function removeById<TSource = any, TContext = any, TDoc extends Document = any>(
+export function removeById<TSource = any, TContext = any, TDoc extends Document<unknown> = any>(
   model: Model<TDoc>,
   tc: ObjectTypeComposer<TDoc, TContext> | InterfaceTypeComposer<TDoc, TContext>,
   opts?: RemoveByIdResolverOpts
@@ -34,7 +34,7 @@ export function removeById<TSource = any, TContext = any, TDoc extends Document 
     );
   }
 
-  const findByIdResolver = findById(model, tc);
+  const findByIdResolver = findById<TSource, TContext, TDoc>(model, tc);
 
   const outputTypeName = `RemoveById${tc.getTypeName()}${opts?.suffix || ''}Payload`;
   const outputType = tc.schemaComposer.getOrCreateOTC(outputTypeName, (t) => {
@@ -68,7 +68,7 @@ export function removeById<TSource = any, TContext = any, TDoc extends Document 
       // We should get all data for document, cause Mongoose model may have hooks/middlewares
       // which required some fields which not in graphql projection
       // So empty projection returns all fields.
-      let doc: TDoc = await findByIdResolver.resolve({ ...resolveParams, projection: {} });
+      let doc: TDoc = await findByIdResolver.resolve({ ...(resolveParams as any), projection: {} });
 
       if (resolveParams.beforeRecordMutate) {
         doc = await resolveParams.beforeRecordMutate(doc, resolveParams);

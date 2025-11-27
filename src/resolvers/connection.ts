@@ -30,7 +30,7 @@ export type ConnectionResolverOpts<TContext = any> = Omit<
   sort?: _ConnectionSortMapOpts;
 };
 
-export function connection<TSource = any, TContext = any, TDoc extends Document = any>(
+export function connection<TSource = any, TContext = any, TDoc extends Document<unknown> = any>(
   model: Model<TDoc>,
   tc: ObjectTypeComposer<TDoc, TContext> | InterfaceTypeComposer<TDoc, TContext>,
   opts?: ConnectionResolverOpts<TContext>
@@ -65,8 +65,9 @@ export function connection<TSource = any, TContext = any, TDoc extends Document 
   const { findManyOpts, countOpts, findManyResolver, countResolver, ...restOpts } = opts || {};
 
   return prepareConnectionResolver<any, any>(tc, {
-    findManyResolver: findManyResolver || findMany(model, tc, findManyOpts),
-    countResolver: countResolver || count(model, tc, countOpts),
+    findManyResolver:
+      findManyResolver || findMany<TSource, TContext, TDoc>(model, tc, findManyOpts),
+    countResolver: countResolver || count<TSource, TContext, TDoc>(model, tc, countOpts),
     sort: sortConfigs,
     ...restOpts,
   });

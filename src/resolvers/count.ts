@@ -20,7 +20,7 @@ type TArgs = {
   filter?: any;
 };
 
-export function count<TSource = any, TContext = any, TDoc extends Document = any>(
+export function count<TSource = any, TContext = any, TDoc extends Document<unknown> = any>(
   model: Model<TDoc>,
   tc: ObjectTypeComposer<TDoc, TContext> | InterfaceTypeComposer<TDoc, TContext>,
   opts?: CountResolverOpts
@@ -40,7 +40,7 @@ export function count<TSource = any, TContext = any, TDoc extends Document = any
     name: 'count',
     kind: 'query',
     args: {
-      ...filterHelperArgs(tc, model, {
+      ...filterHelperArgs<TDoc>(tc, model, {
         prefix: 'FilterCount',
         suffix: `${opts?.suffix || ''}Input`,
         ...opts?.filter,
@@ -56,6 +56,7 @@ export function count<TSource = any, TContext = any, TDoc extends Document = any
         return beforeQueryHelper(resolveParams);
       } else {
         // mongoose 5 and below
+        // @ts-ignore: count is removed in mongoose 6
         resolveParams.query.count();
         return beforeQueryHelper(resolveParams);
       }
